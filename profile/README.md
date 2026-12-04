@@ -31,10 +31,10 @@ This comes with a solution solver and a sky tracker to deploy the so called comm
 - [SINEX File parser](https://github.com/rtk-rs/sinex): for daily GNSS bias files.
 Currently under development.
 
-## `GNSS-RTK`: navigation solver 🌏
+## `GNSS-RTK`: abstract & powerful navigation solver 🌏 
 
 [GNSS-RTK](https://github.com/nav-solutions/gnss-rtk) is a complete PVT solution solver,
-it supports both absolute or differential techniques (so called Real Time Kinematics), with simple
+it supports both absolute and differential techniques (so called Real Time Kinematics), with simple
 configuration and a lot of flexibility. It is abstract and can apply to either real-time or post-processing.
 
 - [GNSS-Qc](https://github.com/nav-solutions/gnss-qc) takes advantage of that to support both real-time
@@ -45,13 +45,13 @@ from all support input streams
 in "manual" mode
 - [gnss-rcv](https://github.com/mx4/gnss-rcv) applies `GNSS-RTK` to symbols sampled by a RTL-SDR
 
-## `GNSS-Qc`: an abstract and powerful processor 📈
+## `GNSS-Qc`: an abstract and powerful processor 🌍 📈
 
 [`GNSS-Qc`](https://github.com/nav-solutions/gnss-qc) is an abstract and complex library which regroups the core processing algorithms (or geo "pipelines) required by
 GNSS navigation, timing applications and much more. It works is Multi Input Single Output (`MISO`) engine that deploys complex
 algorithms and streams solutions into a single output. 
 
-## RINEX CLI (Command line) 📈
+## RINEX Command Line 📈
 
 [`rinex-cli`](https://github.com/nav-solutions/rinex-cli) is our post-processing command line application.
 It deploys the `GNSS-Qc` processor dedicated to post-processing workflows, so remains mostly limited to input text/gzip files.
@@ -59,6 +59,16 @@ It can perform Qc analysis, sort of like `TEQc`.
 It integrates the position solver and is able to solve CPP, SPP, PPP or RTK-PPP solutions, similar to some of the `RTKLlib` toolbox.
 It is also capable of post-fitting CGGTTS tracks for post-processed common-view time comparison.
 It offers several Ionosphere related analysis, such as `tec` projection from IONEX files.
+
+## `tec-cli`: Ionosphere + RTK network command line 🌎
+
+[`tec-cli`](https://github.com/nav-solutions/tec-cli) is a small command-line tool to connect `GNSS-Qc` to an RTK network
+and reconstruct the ionosphere as standardized IONEX files.
+
+## `rt-navi`: Real Time Navigation Command Line
+
+[`rt-navi`](https://github.com/nav-solutions/rt-navi) is a proof-of-contept combining `GNSS-RTK` (solver) applied
+to real-time navigation. Currently limited to U-Blox receivers, thanks to the U-Blox parser.
 
 ## `NTRIP` Client 💻
 
@@ -85,11 +95,6 @@ This framework proposes three options to dealing with that format:
 - The [BINEX parser](https://github.com/nav-solutions/binex) to encode and parse BINEX streams
 - [UBX2RINEX](https://github.com/nav-solutions/ubx2rinex) a command-line tool to collect RINEX files from U-Blox receivers (or UBX captures).
 - [RINEX2BIN](https://github.com/nav-solutions/ubx2rinex) a command-line tool to serialize RINEX to all protocols we support
-
-## `rt-navi`
-
-[RT-NAVI (Real-Time Navigation)](https://github.com/nav-solutions/rt-navi) is a proof-of-contept that our `GNSS-RTK` solver applies to real-time navigation as well.
-We do this by operating a U-Blox receiver in "raw" mode.
 
 ## Ecosystem
 
