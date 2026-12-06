@@ -55,15 +55,42 @@ algorithms and streams solutions into a single output.
 
 [`rinex-cli`](https://github.com/nav-solutions/rinex-cli) is our post-processing command line application.
 It deploys the `GNSS-Qc` processor dedicated to post-processing workflows, so remains mostly limited to input text/gzip files.
-It can perform Qc analysis, sort of like `TEQc`.
-It integrates the position solver and is able to solve CPP, SPP, PPP or RTK-PPP solutions, similar to some of the `RTKLlib` toolbox.
-It is also capable of post-fitting CGGTTS tracks for post-processed common-view time comparison.
-It offers several Ionosphere related analysis, such as `tec` projection from IONEX files.
+It can perform Qc analysis similar to `TEQc`.
+It integrates `GNSS-RTK` (latest) for accurate post-processed navigation, using all supported methods:
+- SPP, CPP, PPP
+- SPP+RTK, CPP+RTK, PPP+RTK
+
+<div align="center">
+  <img src="https://github.com/nav-solutions/rinex-cli/blob/main/plots/front-page/static.png" width="460">
+  <img src="https://github.com/nav-solutions/rinex-cli/blob/main/plots/front-page/roaming-ppp1.png" width="470">
+</div>
+
+It can post-fit the navigation solution into timing solutions by running the CGGTTS fit algorithm, this is used to compare
+two remote clocks by observing the same GNSS:
+
+<div align="center">
+  <img src="https://github.com/nav-solutions/rinex-cli/blob/main/plots/front-page/refsys.png" width="660">
+</div>
+
+It offers several Ionosphere analysis, including `obs2tec` for post-processed ionosphere reconstruction,
+IONEX files temporal, spatial streching, and projection:
+
+<div align="center">
+  <img src="https://github.com/nav-solutions/rinex-cli/blob/main/plots/front-page/tec.png" width="500">
+</div>
+
 
 ## `tec-cli`: Ionosphere + RTK network command line 🌎
 
 [`tec-cli`](https://github.com/nav-solutions/tec-cli) is a small command-line tool to connect `GNSS-Qc` to an RTK network
 and reconstruct the ionosphere as standardized IONEX files.
+
+<div align="center">
+  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec1.png" width="325">
+  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec2.png" width="330">
+  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec3.png" width="340">
+</div>
+
 
 ## `rt-navi`: Real Time Navigation Command Line
 
