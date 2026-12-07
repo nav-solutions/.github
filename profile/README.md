@@ -86,16 +86,17 @@ IONEX files temporal, spatial streching, and projection:
 and reconstruct the ionosphere as standardized IONEX files.
 
 <div align="center">
-  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec1.png" width="325">
-  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec2.png" width="330">
-  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec3.png" width="340">
+  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec1.png" width="305">
+  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec2.png" width="310">
+  <img src="https://github.com/nav-solutions/tec-cli/blob/main/plots/centipede_tec3.png" width="315">
 </div>
 
 
 ## `rt-navi`: Real Time Navigation Command Line
 
-[`rt-navi`](https://github.com/nav-solutions/rt-navi) is a proof-of-contept combining `GNSS-RTK` (solver) applied
-to real-time navigation. Currently limited to U-Blox receivers, thanks to the U-Blox parser.
+[`rt-navi`](https://github.com/nav-solutions/rt-navi) is a proof-of-contept that applies  `GNSS-RTK` to real-time
+measurements. Currently limited to Ublox receivers (M8, F9 or X10 devices), and absolute navigation techniques: no RTK.
+Currently the only solution to deploy RTK techniques is to use the [`RINEX Command line`](https://github.com/nav-solutions/rinex-cli)
 
 ## `NTRIP` Client 💻
 
