@@ -129,8 +129,8 @@ This framework proposes three options to dealing with that format:
 This framework relies on the great libraries integrated to the Rust community, in particular:
 
 - [Nyx-Space](https://github.com/nyx-space/)
-  - `Hifitime` is our timing core and allows duration and timescales definition
-  - `ANISE` is our navigation backbone
-  - `Nyx` provides orbital determination (OD) and prediction anytime we need it
+  - `Hifitime` defines temporal durations & timescales
+  - `ANISE` is the navigation backbone
+  - `Nyx` provides orbital state prediction
 - [GeoRust](https://github.com/georust)
-- [Nalgebra](https://github.com/dimforge/nalgebra) is used in particular in our P.V.T solver
+- [Nalgebra](https://github.com/dimforge/nalgebra)
